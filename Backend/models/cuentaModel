@@ -1,0 +1,14 @@
+const conexion = require('../config/database');
+
+async function enviarCuenta(usuario, contra){
+    const db = await conexion();
+    const sql = `
+    SELECT * FROM cuenta WHERE usuario = ? AND contraseña = ?`
+
+    // execute regresa [filas, infoDeColumnas]; con [resultado] nos quedamos solo con las filas.
+    // Los valores van en el arreglo y no pegados al SQL para evitar inyeccion SQL.
+    const [resultado] = await db.execute(sql, [usuario, contra]);
+    return resultado;
+}
+
+module.exports = { enviarCuenta };

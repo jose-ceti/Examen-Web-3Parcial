@@ -1,0 +1,15 @@
+const conexion = require('../config/database');
+
+async function consultarCatalogo(){
+    const db = await conexion();
+    const sql = `
+    SELECT * FROM catalogo`
+
+    // execute regresa un arreglo de dos cosas: [filas, infoDeColumnas].
+    // Con [resultado] (destructuring) nos quedamos solo con la primera: las filas.
+    const [resultado] = await db.execute(sql);
+    return resultado;
+}
+
+
+module.exports = { consultarCatalogo };

@@ -1,0 +1,367 @@
+
+:root {
+    --fondo: #f4f5f7;
+    --superficie: #ffffff;
+    --borde: #e2e5ea;
+    --texto: #1c2430;
+    --texto-suave: #5b6675;
+    --acento: #0f766e;          /* verde azulado, unico color de acento */
+    --acento-hover: #0b5f59;
+    --acento-texto: #ffffff;
+    --peligro: #b42318;         /* solo para el aviso de sesion */
+    --fila-alterna: #f8f9fb;
+    --sombra: 0 10px 30px rgba(28, 36, 48, 0.08);
+    --radio: 12px;
+    --radio-control: 8px;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --fondo: #111418;
+        --superficie: #1a1f25;
+        --borde: #2c333c;
+        --texto: #e8ebef;
+        --texto-suave: #a3adb9;
+        --acento: #2bb3a6;
+        --acento-hover: #4cc7bb;
+        --acento-texto: #0d1a19;
+        --peligro: #f97066;
+        --fila-alterna: #1f252c;
+        --sombra: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+}
+
+/* =========================================================
+   Base
+   ========================================================= */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+.oculto {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 24px 16px;
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* Los <br> del HTML se ocultan: el espaciado lo da el CSS */
+#inicio-sesion br,
+#catalogo br,
+.aviso br {
+    display: none;
+}
+
+h1,
+h2 {
+    margin: 0;
+    line-height: 1.2;
+}
+
+/* =========================================================
+   Botones
+   ========================================================= */
+button {
+    font: inherit;
+    font-weight: 600;
+    padding: 12px 20px;
+    border: 1px solid transparent;
+    border-radius: var(--radio-control);
+    background: var(--acento);
+    color: var(--acento-texto);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+button:hover {
+    background: var(--acento-hover);
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--acento);
+    outline-offset: 2px;
+}
+
+/* Boton secundario: cerrar sesion */
+#cerrar {
+    background: transparent;
+    color: var(--texto);
+    border-color: var(--borde);
+}
+
+#cerrar:hover {
+    background: var(--fila-alterna);
+}
+
+/* =========================================================
+   Inicio de sesion
+   ========================================================= */
+#inicio-sesion {
+    width: 100%;
+    max-width: 380px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 32px 28px;
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+}
+
+#inicio-sesion label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--texto);
+}
+
+#inicio-sesion input {
+    width: 100%;
+    font: inherit;
+    padding: 11px 14px;
+    margin-bottom: 12px;
+    color: var(--texto);
+    background: var(--fondo);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-control);
+    transition: border-color 0.2s ease;
+}
+
+#inicio-sesion input:hover {
+    border-color: var(--texto-suave);
+}
+
+#inicio-sesion input:focus-visible {
+    border-color: var(--acento);
+    outline-offset: 0;
+}
+
+.error {
+    margin: 0 0 8px;
+    padding: 10px 14px;
+    font-size: 14px;
+    color: var(--peligro);
+    border: 1px solid var(--peligro);
+    border-left-width: 4px;
+    border-radius: var(--radio-control);
+}
+
+#inicio-sesion button {
+    width: 100%;
+    margin-top: 4px;
+}
+
+/* =========================================================
+   Catalogo
+   ========================================================= */
+#catalogo {
+    width: 100%;
+    max-width: 960px;
+    padding: 32px;
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+}
+
+#catalogo h1 {
+    font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2rem);
+    margin-bottom: 24px;
+}
+
+#catalogo table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 24px;
+}
+
+#catalogo th {
+    text-align: left;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--texto-suave);
+    padding: 12px 16px;
+    background: var(--fila-alterna);
+    border-bottom: 1px solid var(--borde);
+}
+
+#catalogo td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--borde);
+}
+
+#catalogo tbody tr:last-child td {
+    border-bottom: none;
+}
+
+#catalogo tbody tr:hover {
+    background: var(--fila-alterna);
+}
+
+/* Producto en negritas, precio y stock alineados a la derecha */
+#catalogo td:nth-child(1) {
+    font-weight: 600;
+}
+
+.foto {
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: var(--radio-control);
+    background: var(--fila-alterna);
+    vertical-align: middle;
+    margin-right: 12px;
+}
+
+#catalogo td:nth-child(2) {
+    color: var(--texto-suave);
+}
+
+#catalogo th:nth-child(3),
+#catalogo th:nth-child(4),
+#catalogo td:nth-child(3),
+#catalogo td:nth-child(4) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================
+   Aviso de sesion invalida
+   ========================================================= */
+.aviso {
+    width: 100%;
+    max-width: 420px;
+    padding: 40px 32px;
+    text-align: center;
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-top: 4px solid var(--peligro);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+}
+
+.aviso h1 {
+    font-size: 1.75rem;
+    color: var(--peligro);
+    margin-bottom: 8px;
+}
+
+.aviso h2 {
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: var(--texto-suave);
+    margin-bottom: 28px;
+}
+
+/* =========================================================
+   Responsivo
+   ========================================================= */
+
+/* Tablets y celulares grandes */
+@media (max-width: 768px) {
+    #catalogo {
+        padding: 24px 20px;
+    }
+}
+
+/* Celulares: la tabla se convierte en tarjetas apiladas */
+@media (max-width: 600px) {
+    body {
+        place-items: start center;
+        padding: 16px;
+    }
+
+    #inicio-sesion {
+        margin-top: 10vh;
+        padding: 28px 20px;
+    }
+
+    #catalogo {
+        padding: 20px 16px;
+    }
+
+    #catalogo thead {
+        display: none;
+    }
+
+    #catalogo table,
+    #catalogo tbody,
+    #catalogo tr,
+    #catalogo td {
+        display: block;
+        width: 100%;
+    }
+
+    #catalogo tbody tr {
+        padding: 14px 16px;
+        margin-bottom: 12px;
+        border: 1px solid var(--borde);
+        border-radius: var(--radio-control);
+    }
+
+    #catalogo tbody tr:hover {
+        background: transparent;
+    }
+
+    #catalogo td {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 6px 0;
+        border-bottom: none;
+        text-align: right;
+    }
+
+    #catalogo td:nth-child(3),
+    #catalogo td:nth-child(4) {
+        text-align: right;
+    }
+
+    /* Etiquetas de columna en cada fila */
+    #catalogo td::before {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--texto-suave);
+        text-align: left;
+        flex-shrink: 0;
+        margin-right: auto; /* empuja foto y nombre juntos a la derecha */
+    }
+
+    #catalogo td {
+        align-items: center;
+    }
+
+    #catalogo td:nth-child(1)::before { content: "Producto"; }
+    #catalogo td:nth-child(2)::before { content: "Descripcion"; }
+    #catalogo td:nth-child(3)::before { content: "Precio"; }
+    #catalogo td:nth-child(4)::before { content: "Stock"; }
+
+    #cerrar,
+    #inicio {
+        width: 100%;
+    }
+
+    .aviso {
+        margin-top: 10vh;
+        padding: 32px 20px;
+    }
+}
+
